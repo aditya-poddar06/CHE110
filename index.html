@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="An immersive storytelling experience exploring air pollution's devastating impact on urban populations worldwide, with a focus on India's crisis.">
+    <title>The Air We Breathe — Air Pollution &amp; Urban Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION — Entry Point                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="hero" class="section hero-section">
+        <canvas id="globe-canvas"></canvas>
+        <div class="fog-overlay"></div>
+        <div class="particle-field" id="particle-field"></div>
+        <div class="hero-content">
+            <p class="hero-eyebrow">A Data-Driven Story</p>
+            <h1 class="hero-title">
+                The air you breathe<br>
+                <span class="highlight">is silently changing your life.</span>
+            </h1>
+            <p class="hero-subtitle">7 million lives lost every year. Scroll to uncover the truth.</p>
+            <div class="scroll-indicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll to begin the journey</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TIMELINE ANIMATION — Past / Present / Future -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="timeline-animation" class="timeline-section">
+        <div class="timeline-pin-wrapper">
+            <canvas id="timeline-canvas"></canvas>
+            
+            <!-- Era Indicator Dots -->
+            <div class="era-indicator" id="era-indicator">
+                <div class="era-dot active" data-era="0">
+                    <span class="era-dot-label">Past</span>
+                </div>
+                <div class="era-dot" data-era="1">
+                    <span class="era-dot-label">Present</span>
+                </div>
+                <div class="era-dot" data-era="2">
+                    <span class="era-dot-label">Future</span>
+                </div>
+            </div>
+
+            <!-- Era Text Overlays -->
+            <div class="era-overlay era-overlay--past active" id="era-past">
+                <div class="era-tag">🌿 The 1970s</div>
+                <h2 class="era-title">A World That <span class="highlight-green">Breathed</span></h2>
+                <p class="era-desc">Clear blue skies over Delhi. Children played freely in open fields. The Yamuna river ran clean. London had recovered from its Great Smog. The world's forests still covered 30%+ of the land.</p>
+                <div class="era-stat">
+                    <span class="era-stat-value">325 ppm</span>
+                    <span class="era-stat-label">Global CO₂ levels</span>
+                </div>
+            </div>
+
+            <div class="era-overlay era-overlay--present" id="era-present">
+                <div class="era-tag">⚠️ Today — 2025</div>
+                <h2 class="era-title">The Air Turned <span class="highlight">Toxic</span></h2>
+                <p class="era-desc">Delhi's AQI hits 500+ every winter. Beijing hides behind a wall of smog. 7 million die every year from polluted air. Children wear masks to school. The sky hasn't been truly blue in decades.</p>
+                <div class="era-stat">
+                    <span class="era-stat-value">425 ppm</span>
+                    <span class="era-stat-label">Global CO₂ levels — highest in 800,000 years</span>
+                </div>
+            </div>
+
+            <div class="era-overlay era-overlay--future" id="era-future">
+                <div class="era-tag">💀 2050 — If We Don't Act</div>
+                <h2 class="era-title">A World <span style="color:#990033;">Uninhabitable</span></h2>
+                <p class="era-desc">Rivers dried. Forests burned. Outdoor breathing requires filtration masks. Heat waves kill millions. 3.5 billion people live in areas too hot for human survival. The damage becomes irreversible.</p>
+                <div class="era-stat">
+                    <span class="era-stat-value">550+ ppm</span>
+                    <span class="era-stat-label">Projected CO₂ — triggering runaway climate collapse</span>
+                </div>
+            </div>
+
+            <!-- Scroll Progress Bar -->
+            <div class="timeline-progress">
+                <div class="timeline-progress-fill" id="timeline-progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 1 — The Invisible Killer            -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="invisible-killer" class="section story-section">
+        <canvas id="scene-molecules" class="scene-canvas"></canvas>
+        <div class="floating-particles" id="floating-particles"></div>
+        <div class="section-container">
+            <div class="section-label">Chapter 01</div>
+            <h2 class="section-title reveal-text">The Invisible Killer</h2>
+            <p class="section-description reveal-text">
+                Air pollution is a complex mixture of particulate matter, gases, and biological molecules 
+                that contaminate the atmosphere. Unlike water or food contamination — <strong>you can't choose 
+                not to breathe.</strong>
+            </p>
+            <div class="killer-grid">
+                <div class="killer-card reveal-card" data-delay="0">
+                    <div class="killer-icon">
+                        <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="6" fill="#39ff14" opacity="0.8"/><circle cx="32" cy="32" r="14" stroke="#39ff14" stroke-width="1.5" opacity="0.4"/><circle cx="32" cy="32" r="22" stroke="#39ff14" stroke-width="1" opacity="0.2"/><circle cx="32" cy="32" r="30" stroke="#39ff14" stroke-width="0.5" opacity="0.1"/></svg>
+                    </div>
+                    <h3>PM2.5</h3>
+                    <p>Particles so fine (2.5 microns) they bypass your lungs and enter your bloodstream directly.</p>
+                </div>
+                <div class="killer-card reveal-card" data-delay="0.15">
+                    <div class="killer-icon">
+                        <svg viewBox="0 0 64 64" fill="none"><path d="M16 48 C16 28 32 16 32 16 C32 16 48 28 48 48" stroke="#ff4444" stroke-width="2" fill="none"/><path d="M24 48 C24 36 32 28 32 28 C32 28 40 36 40 48" stroke="#ff4444" stroke-width="1.5" fill="none" opacity="0.6"/></svg>
+                    </div>
+                    <h3>NO₂ &amp; SO₂</h3>
+                    <p>Toxic gases from vehicles and industry that inflame airways and corrode lung tissue.</p>
+                </div>
+                <div class="killer-card reveal-card" data-delay="0.3">
+                    <div class="killer-icon">
+                        <svg viewBox="0 0 64 64" fill="none"><path d="M20 44 Q32 20 44 44" stroke="#ffaa00" stroke-width="2" fill="none"/><circle cx="32" cy="20" r="3" fill="#ffaa00" opacity="0.7"/><line x1="32" y1="28" x2="32" y2="38" stroke="#ffaa00" stroke-width="2"/></svg>
+                    </div>
+                    <h3>Ozone (O₃)</h3>
+                    <p>Ground-level ozone triggers asthma attacks and reduces lung function permanently.</p>
+                </div>
+                <div class="killer-card reveal-card" data-delay="0.45">
+                    <div class="killer-icon">
+                        <svg viewBox="0 0 64 64" fill="none"><rect x="20" y="20" width="24" height="24" rx="4" stroke="#888" stroke-width="2" fill="none"/><line x1="20" y1="32" x2="44" y2="32" stroke="#888" stroke-width="1"/><line x1="32" y1="20" x2="32" y2="44" stroke="#888" stroke-width="1"/><circle cx="26" cy="26" r="2" fill="#ff4444"/><circle cx="38" cy="38" r="2" fill="#39ff14"/></svg>
+                    </div>
+                    <h3>CO &amp; Lead</h3>
+                    <p>Carbon monoxide displaces oxygen in blood; lead causes irreversible neurological damage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 2 — Global Data Shock               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="global-data" class="section data-section">
+        <canvas id="scene-factory" class="scene-canvas"></canvas>
+        <div class="section-container">
+            <div class="section-label">Chapter 02</div>
+            <h2 class="section-title reveal-text">The Global Scale</h2>
+            <p class="section-description reveal-text">
+                This is not a local problem. It's a planetary emergency affecting every continent, every city, every lung.
+            </p>
+            <div class="counter-row">
+                <div class="counter-block reveal-card" data-delay="0">
+                    <div class="counter-value" data-target="7" data-suffix="M+">0</div>
+                    <div class="counter-label">Deaths per year from air pollution</div>
+                </div>
+                <div class="counter-block reveal-card" data-delay="0.15">
+                    <div class="counter-value" data-target="36" data-suffix="%">0</div>
+                    <div class="counter-label">Global population exposed to unsafe PM2.5</div>
+                </div>
+                <div class="counter-block reveal-card" data-delay="0.3">
+                    <div class="counter-value" data-target="99" data-suffix="%">0</div>
+                    <div class="counter-label">Of the world breathes air exceeding WHO limits</div>
+                </div>
+            </div>
+            <div class="chart-container reveal-card" data-delay="0.2">
+                <h3 class="chart-title">Global PM2.5 — WHO Safe Limit vs Reality</h3>
+                <canvas id="globalChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION — Live AQI Lookup                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="live-aqi" class="section data-section aqi-section">
+        <div class="section-container">
+            <div class="section-label">Live Data</div>
+            <h2 class="section-title reveal-text">Check Your City's Air <span class="highlight">Right Now</span></h2>
+            <p class="section-description reveal-text">
+                Real-time Air Quality Index powered by the World Air Quality Index Project. 
+                Enter any city to see what you're breathing.
+            </p>
+
+            <div class="aqi-search-wrapper reveal-card" data-delay="0.1">
+                <div class="aqi-search-box">
+                    <input type="text" id="aqi-city-input" placeholder="Enter a city name (e.g., Delhi, London, Tokyo)" autocomplete="off">
+                    <button id="aqi-search-btn" class="aqi-search-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <span>Search</span>
+                    </button>
+                </div>
+                <div id="aqi-loading" class="aqi-loading hidden">
+                    <div class="aqi-spinner"></div>
+                    <span>Fetching real-time data...</span>
+                </div>
+                <div id="aqi-error" class="aqi-error hidden"></div>
+            </div>
+
+            <!-- AQI Result Card -->
+            <div id="aqi-result" class="aqi-result hidden">
+                <div class="aqi-result-header">
+                    <div class="aqi-city-name" id="aqi-result-city">--</div>
+                    <div class="aqi-timestamp" id="aqi-result-time">--</div>
+                </div>
+                <div class="aqi-gauge-wrapper">
+                    <div class="aqi-gauge" id="aqi-gauge">
+                        <div class="aqi-gauge-ring">
+                            <svg viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="85" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="12"/>
+                                <circle id="aqi-gauge-circle" cx="100" cy="100" r="85" fill="none" stroke="#39ff14" stroke-width="12" 
+                                    stroke-dasharray="534" stroke-dashoffset="534" stroke-linecap="round"
+                                    transform="rotate(-90 100 100)" style="transition: stroke-dashoffset 1.5s ease, stroke 0.5s ease;"/>
+                            </svg>
+                        </div>
+                        <div class="aqi-gauge-value" id="aqi-gauge-value">--</div>
+                        <div class="aqi-gauge-label">AQI</div>
+                    </div>
+                    <div class="aqi-level" id="aqi-level">--</div>
+                    <div class="aqi-level-desc" id="aqi-level-desc">Search a city to see its air quality</div>
+                </div>
+                <div class="aqi-pollutants">
+                    <h4>Pollutant Breakdown</h4>
+                    <div class="aqi-pollutant-grid" id="aqi-pollutant-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick City Buttons -->
+            <div class="aqi-quick-cities reveal-card" data-delay="0.3">
+                <span class="quick-label">Quick search:</span>
+                <button class="quick-city-btn" data-city="Delhi">Delhi</button>
+                <button class="quick-city-btn" data-city="Mumbai">Mumbai</button>
+                <button class="quick-city-btn" data-city="Beijing">Beijing</button>
+                <button class="quick-city-btn" data-city="London">London</button>
+                <button class="quick-city-btn" data-city="New York">New York</button>
+                <button class="quick-city-btn" data-city="Tokyo">Tokyo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 3 — India's Crisis                   -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="india-crisis" class="section data-section india-section">
+        <canvas id="scene-traffic" class="scene-canvas"></canvas>
+        <div class="section-container">
+            <div class="section-label">Chapter 03</div>
+            <h2 class="section-title reveal-text">India's Urban Reality</h2>
+            <p class="section-description reveal-text">
+                India is not just affected — it is at the <strong>epicenter</strong> of the crisis. 
+                No major Indian city meets WHO air quality guidelines.
+            </p>
+            <div class="counter-row">
+                <div class="counter-block reveal-card" data-delay="0">
+                    <div class="counter-value" data-target="17" data-suffix="/30">0</div>
+                    <div class="counter-label">Of world's most polluted cities are in India</div>
+                </div>
+                <div class="counter-block reveal-card" data-delay="0.15">
+                    <div class="counter-value" data-target="50" data-suffix=" µg/m³">0</div>
+                    <div class="counter-label">Average PM2.5 in India (~10× WHO safe limit)</div>
+                </div>
+                <div class="counter-block reveal-card" data-delay="0.3">
+                    <div class="counter-value" data-target="1.67" data-suffix="M">0</div>
+                    <div class="counter-label">Deaths in India from air pollution (2019)</div>
+                </div>
+            </div>
+            <div class="city-cards-wrapper">
+                <h3 class="chart-title reveal-text">Most Polluted Indian Cities — Annual PM2.5 (µg/m³)</h3>
+                <div class="city-cards">
+                    <div class="city-card reveal-card" data-delay="0" style="--pollution-pct: 95%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Delhi</div>
+                        <div class="city-aqi">110.2</div>
+                    </div>
+                    <div class="city-card reveal-card" data-delay="0.08" style="--pollution-pct: 82%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Patna</div>
+                        <div class="city-aqi">89.5</div>
+                    </div>
+                    <div class="city-card reveal-card" data-delay="0.16" style="--pollution-pct: 75%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Gwalior</div>
+                        <div class="city-aqi">83.1</div>
+                    </div>
+                    <div class="city-card reveal-card" data-delay="0.24" style="--pollution-pct: 68%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Lucknow</div>
+                        <div class="city-aqi">74.6</div>
+                    </div>
+                    <div class="city-card reveal-card" data-delay="0.32" style="--pollution-pct: 55%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Mumbai</div>
+                        <div class="city-aqi">56.3</div>
+                    </div>
+                    <div class="city-card reveal-card" data-delay="0.40" style="--pollution-pct: 48%">
+                        <div class="city-bar"><div class="city-bar-fill"></div></div>
+                        <div class="city-name">Kolkata</div>
+                        <div class="city-aqi">52.1</div>
+                    </div>
+                </div>
+                <div class="who-line reveal-card" data-delay="0.5">
+                    <span class="who-marker">WHO Safe Limit: 5 µg/m³</span>
+                </div>
+            </div>
+            <div class="chart-container reveal-card" data-delay="0.2">
+                <h3 class="chart-title">India vs World — Deaths from Air Pollution</h3>
+                <canvas id="indiaChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 4 — Impact on Humans                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="human-impact" class="section story-section impact-section">
+        <canvas id="scene-lungs" class="scene-canvas"></canvas>
+        <div class="section-container">
+            <div class="section-label">Chapter 04</div>
+            <h2 class="section-title reveal-text">This Affects <span class="highlight">YOU</span></h2>
+            <p class="section-description reveal-text">
+                Air pollution doesn't discriminate. Every breath you take in a polluted city is an assault on your body.
+            </p>
+            <div class="impact-grid">
+                <div class="impact-card reveal-card" data-delay="0">
+                    <div class="impact-icon lungs-icon">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <path d="M40 15 V40" stroke="#ff4444" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M40 25 C40 25 25 30 20 45 C15 60 25 65 30 60 C35 55 35 45 40 40" stroke="#ff4444" stroke-width="2" fill="none"/>
+                            <path d="M40 25 C40 25 55 30 60 45 C65 60 55 65 50 60 C45 55 45 45 40 40" stroke="#ff4444" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3>Lungs</h3>
+                    <p>Chronic bronchitis, asthma, lung cancer. PM2.5 particles penetrate deep into alveoli, causing irreversible scarring.</p>
+                    <div class="impact-stat">+34% lung cancer risk in polluted cities</div>
+                </div>
+                <div class="impact-card reveal-card" data-delay="0.15">
+                    <div class="impact-icon heart-icon">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <path d="M40 65 C25 50 10 40 10 28 C10 18 18 12 28 12 C33 12 37 15 40 20 C43 15 47 12 52 12 C62 12 70 18 70 28 C70 40 55 50 40 65Z" stroke="#ff4444" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <h3>Heart</h3>
+                    <p>Heart attacks, strokes, hypertension. Pollutants inflame blood vessels and accelerate atherosclerosis.</p>
+                    <div class="impact-stat">25% of heart disease deaths linked to pollution</div>
+                </div>
+                <div class="impact-card reveal-card" data-delay="0.3">
+                    <div class="impact-icon brain-icon">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <path d="M25 45 C15 45 12 35 18 28 C15 22 20 15 28 15 C30 10 38 8 42 12 C46 8 54 10 56 16 C64 16 68 24 64 32 C70 38 66 48 58 48 C55 55 45 58 40 55 C35 58 28 55 25 50 Z" stroke="#ffaa00" stroke-width="2" fill="none"/>
+                            <circle cx="35" cy="32" r="2" fill="#ffaa00" opacity="0.6"/>
+                            <circle cx="48" cy="30" r="2" fill="#ffaa00" opacity="0.6"/>
+                            <path d="M35 38 Q42 42 48 36" stroke="#ffaa00" stroke-width="1" fill="none" opacity="0.4"/>
+                        </svg>
+                    </div>
+                    <h3>Brain</h3>
+                    <p>Cognitive decline, dementia risk, developmental delays in children. Nano-particles cross the blood-brain barrier.</p>
+                    <div class="impact-stat">Children lose ~3 IQ points in high-pollution zones</div>
+                </div>
+                <div class="impact-card reveal-card" data-delay="0.45">
+                    <div class="impact-icon dna-icon">
+                        <svg viewBox="0 0 80 80" fill="none">
+                            <path d="M30 10 C30 25 50 35 50 50 C50 65 30 70 30 70" stroke="#39ff14" stroke-width="2" fill="none"/>
+                            <path d="M50 10 C50 25 30 35 30 50 C30 65 50 70 50 70" stroke="#39ff14" stroke-width="2" fill="none"/>
+                            <line x1="33" y1="20" x2="47" y2="20" stroke="#39ff14" stroke-width="1" opacity="0.5"/>
+                            <line x1="35" y1="35" x2="45" y2="35" stroke="#39ff14" stroke-width="1" opacity="0.5"/>
+                            <line x1="33" y1="50" x2="47" y2="50" stroke="#39ff14" stroke-width="1" opacity="0.5"/>
+                            <line x1="35" y1="62" x2="45" y2="62" stroke="#39ff14" stroke-width="1" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3>DNA &amp; Reproduction</h3>
+                    <p>Genetic mutations, premature births, low birth weight. Pollution damages DNA and disrupts hormonal systems.</p>
+                    <div class="impact-stat">16% higher infertility rates in polluted regions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 5 — Why It's Happening               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="causes" class="section story-section causes-section">
+        <canvas id="scene-industry" class="scene-canvas"></canvas>
+        <div class="section-container">
+            <div class="section-label">Chapter 05</div>
+            <h2 class="section-title reveal-text">Why Is This Happening?</h2>
+            <p class="section-description reveal-text">
+                The sources surround us. Every day, human activity pumps billions of tonnes of pollutants into the air we share.
+            </p>
+            <div class="causes-grid">
+                <div class="cause-card reveal-card" data-delay="0">
+                    <div class="cause-number">01</div>
+                    <div class="cause-emoji">🚗</div>
+                    <h3>Vehicles</h3>
+                    <p>Over 1.4 billion cars globally. Diesel exhausts are the single largest urban pollution source, emitting NO₂, CO, and fine particulates.</p>
+                    <div class="cause-bar"><div class="cause-bar-fill" style="--fill-width: 85%"></div></div>
+                    <span class="cause-contribution">~25% of urban PM2.5</span>
+                </div>
+                <div class="cause-card reveal-card" data-delay="0.15">
+                    <div class="cause-number">02</div>
+                    <div class="cause-emoji">🏭</div>
+                    <h3>Industries</h3>
+                    <p>Power plants, refineries, and manufacturing release SO₂, heavy metals, and volatile organic compounds 24/7.</p>
+                    <div class="cause-bar"><div class="cause-bar-fill" style="--fill-width: 75%"></div></div>
+                    <span class="cause-contribution">~21% of global emissions</span>
+                </div>
+                <div class="cause-card reveal-card" data-delay="0.3">
+                    <div class="cause-number">03</div>
+                    <div class="cause-emoji">🔥</div>
+                    <h3>Burning Waste &amp; Crop Residue</h3>
+                    <p>Open burning of waste and stubble creates toxic smoke clouds that blanket entire regions for weeks. India's annual "smog season" is fueled by this.</p>
+                    <div class="cause-bar"><div class="cause-bar-fill" style="--fill-width: 65%"></div></div>
+                    <span class="cause-contribution">~17% (seasonal spikes to 40%+)</span>
+                </div>
+                <div class="cause-card reveal-card" data-delay="0.45">
+                    <div class="cause-number">04</div>
+                    <div class="cause-emoji">🏗️</div>
+                    <h3>Construction Dust</h3>
+                    <p>Rapid urbanization means constant construction. Cement dust, silica, and debris create a persistent haze over growing cities.</p>
+                    <div class="cause-bar"><div class="cause-bar-fill" style="--fill-width: 50%"></div></div>
+                    <span class="cause-contribution">~12% of urban particulates</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 6 — Solutions & Hope                 -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="solutions" class="section story-section solutions-section">
+        <canvas id="scene-clean" class="scene-canvas"></canvas>
+        <div class="section-container">
+            <div class="section-label">Chapter 06</div>
+            <h2 class="section-title reveal-text">What Can <span class="highlight-green">Change?</span></h2>
+            <p class="section-description reveal-text">
+                The crisis is urgent — but not hopeless. Real solutions exist. 
+                The question is whether we act fast enough.
+            </p>
+            <div class="solutions-grid">
+                <div class="solution-card reveal-card" data-delay="0">
+                    <div class="solution-icon">⚡</div>
+                    <h3>Clean Energy Transition</h3>
+                    <p>Shifting to solar, wind, and nuclear can eliminate the largest source of pollution — fossil fuel combustion. India's solar capacity grew 30× in a decade.</p>
+                </div>
+                <div class="solution-card reveal-card" data-delay="0.12">
+                    <div class="solution-icon">🚇</div>
+                    <h3>Public Transport Revolution</h3>
+                    <p>Electric buses, metro expansion, and cycle lanes can slash vehicular emissions by 40–60% in cities.</p>
+                </div>
+                <div class="solution-card reveal-card" data-delay="0.24">
+                    <div class="solution-icon">🌳</div>
+                    <h3>Urban Green Infrastructure</h3>
+                    <p>Green corridors, urban forests, and vertical gardens act as natural air filters and reduce city temperatures.</p>
+                </div>
+                <div class="solution-card reveal-card" data-delay="0.36">
+                    <div class="solution-icon">📡</div>
+                    <h3>Real-Time Monitoring &amp; Alerts</h3>
+                    <p>Dense sensor networks giving citizens real-time AQI data empowers informed decisions and government accountability.</p>
+                </div>
+                <div class="solution-card reveal-card" data-delay="0.48">
+                    <div class="solution-icon">📜</div>
+                    <h3>Stronger Regulations</h3>
+                    <p>Enforcing emission standards, banning crop burning, and penalizing industrial violations with real consequences.</p>
+                </div>
+                <div class="solution-card reveal-card" data-delay="0.6">
+                    <div class="solution-icon">📢</div>
+                    <h3>Public Awareness</h3>
+                    <p>When people understand the scale of the crisis, they demand change. Awareness is the first step to action — and you've just taken it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 7 — Certificate (Action)             -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="certificate" class="section story-section certificate-section">
+        <div class="section-container">
+            <div class="section-label">Take Action</div>
+            <h2 class="section-title reveal-text">You've Understood the Problem.</h2>
+            <p class="section-description reveal-text">
+                Now be part of the solution. Earn your certificate of awareness — 
+                a symbol that you chose to learn, to care, and to act.
+            </p>
+            
+            <div class="certificate-wrapper">
+                <!-- Generation Form -->
+                <div id="cert-form-container" class="cert-form-container reveal-card" data-delay="0.1">
+                    <h3>🏆 Generate Your Certificate</h3>
+                    <form id="cert-form" autocomplete="off">
+                        <div class="form-group">
+                            <label for="cert-name">Full Name</label>
+                            <input type="text" id="cert-name" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cert-email">Email Address</label>
+                            <input type="email" id="cert-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cert-password">Set Password (to protect your certificate)</label>
+                            <input type="password" id="cert-password" placeholder="Create a password" required minlength="4">
+                        </div>
+                        <button type="submit" class="cert-btn" id="generate-btn">
+                            <span class="btn-text">Generate Certificate</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Achievement Unlocked -->
+                <div id="cert-achievement" class="cert-achievement hidden">
+                    <div class="achievement-badge">
+                        <div class="achievement-glow"></div>
+                        <div class="achievement-icon">🏆</div>
+                    </div>
+                    <h3>Achievement Unlocked!</h3>
+                    <p>Certificate of Awareness — Air Pollution</p>
+                </div>
+
+                <!-- Certificate Preview -->
+                <div id="cert-preview" class="cert-preview hidden">
+                    <canvas id="cert-canvas" width="1200" height="850"></canvas>
+                    <div class="cert-actions">
+                        <button class="cert-btn cert-btn-download" id="download-btn">
+                            <span>🔒 Download Certificate</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Password Re-entry for Download -->
+                <div id="cert-password-modal" class="cert-password-modal hidden">
+                    <div class="modal-content">
+                        <h3>🔐 Enter Password to Download</h3>
+                        <p>Your certificate is password protected.</p>
+                        <div class="form-group">
+                            <input type="password" id="cert-reenter-password" placeholder="Enter your password">
+                        </div>
+                        <div class="modal-actions">
+                            <button class="cert-btn" id="confirm-download-btn">Confirm &amp; Download</button>
+                            <button class="cert-btn cert-btn-cancel" id="cancel-download-btn">Cancel</button>
+                        </div>
+                        <p id="password-error" class="password-error hidden">Incorrect password. Please try again.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer id="footer" class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">🌍</span>
+                <span>The Air We Breathe</span>
+            </div>
+            <div class="footer-links">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="footer-link" id="linkedin-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <span>LinkedIn</span>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="footer-link" id="github-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    <span>GitHub</span>
+                </a>
+            </div>
+            <div class="footer-copy">
+                <p>Built with purpose. Data sourced from WHO, IQAir, and IHME GBD. &copy; 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="scenes.js"></script>
+</body>
+</html>
